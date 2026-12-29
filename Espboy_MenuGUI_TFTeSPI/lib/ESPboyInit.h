@@ -1,8 +1,8 @@
 /*
-ESPboy_Init class
+ESPboy_Init class (v2 based on ESPboyMCP, without external Adafruit libs)
 for www.ESPboy.com project by RomanS
 https://hackaday.io/project/164830-espboy-games-iot-stem-for-education-fun
-v1.0
+v1.1
 */
 
 #ifndef ESPboy_Init
@@ -13,20 +13,18 @@ v1.0
 #include "ESPboyMCP.cpp"
 #include "ESPboyLED.h"
 #include "ESPboyLED.cpp"
-#include "ESPboylogo.h"
+#include "ESPboyLogo.h"
 
-#include <TFT_eSPI.h> 
-
-#include <ESP8266WiFi.h>       //to control WiFi
-
-#include <FS.h> 
+#include <TFT_eSPI.h>
+#include <ESP8266WiFi.h>
+#include <FS.h>
 using fs::FS;
 
 #define MCP4725address  0x60
-#define CSTFTPIN 		8  //Chip Select pin for LCD (it's on the MCP23017 GPIO expander GPIO8)
+#define CSTFTPIN        8  // Chip Select pin for LCD on MCP23017 GPIO8
 
-#define LEDPIN         D4
-#define SOUNDPIN       D3
+#define LEDPIN          D4
+#define SOUNDPIN        D3
 
 #define PAD_LEFT        0x01
 #define PAD_UP          0x02
@@ -38,18 +36,15 @@ using fs::FS;
 #define PAD_RGT         0x80
 #define PAD_ANY         0xff
 
-
-class ESPboyInit{
-
+class ESPboyInit {
 public:
   ESPboyMCP mcp;
-  TFT_eSPI tft;
+  TFT_eSPI  tft;
   ESPboyLED myLED;
-
 
   ESPboyInit();
   void begin(const char *appName);
-  
+
   uint8_t getKeys();
   void playTone(uint16_t frq, uint16_t dur);
   void playTone(uint16_t frq);
